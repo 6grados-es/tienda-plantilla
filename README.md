@@ -16,13 +16,13 @@ Viene con una tienda inventada.
 
 ## La frase para pegar en Claude (o Codex)
 ```
-Clona https://github.com/6grados-es/tienda-plantilla y móntame la tienda siguiendo su INSTALAR.md, paso a paso. Las claves no me las pidas nunca en el chat.
+Descarga https://github.com/6grados-es/tienda-plantilla/archive/refs/heads/main.zip, descomprímelo en una carpeta nueva y móntame la tienda siguiendo su INSTALAR.md, paso a paso. Las claves no me las pidas nunca en el chat.
 ```
 
 ## Qué necesitas
 | Cosa | Para qué | Coste |
 |---|---|---|
-| Node 20 o más nuevo, y Git | probarla en tu ordenador | gratis |
+| Node 20 o más nuevo | probarla en tu ordenador | gratis |
 | Vercel | publicar la web | el plan gratis no permite vender: plan Pro, unos 20 $ al mes |
 | Supabase | guardar los pedidos | hay plan gratis (se duerme si no se usa) |
 | Stripe | cobrar | sin cuota; comisión por cada cobro (mírala en stripe.com/es/pricing) |
