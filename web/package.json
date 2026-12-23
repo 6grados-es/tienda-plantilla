@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Las funciones de /api. La web no tiene paso de construcción.",
+  "scripts": { "preinstall": "node api/_comprobar.js", "start": "node ../servidor-local.js" },
+  "dependencies": { "pdf-lib": "^1.17.1" }
+}

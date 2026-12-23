@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pago de mentira · Tienda</title>
+<link rel="stylesheet" href="/tienda.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header id="cab"></header>
+<main class="hoja">
+  <p class="franja">Pago de mentira: no se cobra nada y el pedido queda marcado como prueba.</p>
+  <h1>Terminar la compra</h1>
+  <dl id="cuenta"></dl>
+  <form id="f">
+    <label>Vale (si tienes)<input name="vale" autocomplete="off"></label>
+    <label>Nombre<input name="nombre" required></label>
+    <label>Correo<input name="correo" type="email" required></label>
+    <label>Teléfono<input name="telefono" inputmode="tel" required></label>
+    <label>Dirección<input name="calle" required></label>
+    <label>Ciudad<input name="ciudad" required></label>
+    <p class="error" id="error" role="alert"></p>
+    <button class="btn">Pagar de mentira</button>
+  </form>
+</main>
+<footer id="pie"></footer>
+<script src="/config.js"></script>
+<script src="/comun.js"></script>
+<script>
+(function () {
+  var T = window.TIENDA, U = window.Tienda, f = document.getElementById('f'), CLAVE = 'cesta-' + T.id;
+  var o = {}, cp = '';
+  try { o = JSON.parse(localStorage.getItem(CLAVE) || '{}'); cp = sessionStorage.getItem(CLAVE + '-cp') || ''; } catch (_) {}
+  var items = Object.keys(o).map(function (r) { return { r: r, q: o[r] }; });
+  function pide(extra) {
+    return fetch('/api/pago-ficticio', { method: 'POST', body: JSON.stringify(Object.assign({ items: items, cp: cp }, extra)) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); return j; }); });
+  }
+  function cuenta() {
+    pide({ simular: true, vale: f.vale.value }).then(function (c) {
+      document.getElementById('cuenta').innerHTML = '<div><dt>Productos</dt><dd>' + U.euros(c.subtotal) + '</dd></div>' + (c.vale ? '<div><dt>Vale</dt><dd>−' + U.euros(c.vale) + '</dd></div>' : '') +
+        '<div><dt>Envío al ' + U.esc(cp) + '</dt><dd>' + (c.envio ? U.euros(c.envio) : 'Gratis') + '</dd></div><div class="total"><dt>Total</dt><dd>' + U.euros(c.total) + '</dd></div>';
+    }).catch(function () { location.href = '/?cesta=abrir'; });
+  }
+  f.vale.addEventListener('input', cuenta);
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = f.querySelector('button'); b.disabled = true;
+    var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
+    pide(d).then(function (j) { location.href = j.url; }).catch(function () { b.disabled = false; document.getElementById('error').textContent = 'No se pudo. Revisa los datos.'; });
+  });
+  cuenta();
+})();
+</script>
+</body>
+</html>

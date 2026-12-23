@@ -1,0 +1,6 @@
+.env
+.env.*
+node_modules
+datos-locales
+*.log
+.DS_Store

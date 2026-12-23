@@ -1,0 +1,33 @@
+{
+ "paquete": "tienda-plantilla",
+ "version": "1.0.0",
+ "fecha": "2026-12-23",
+ "origen": [
+  {
+   "repo": "origen-tienda",
+   "rama": "main",
+   "commit": "d6a2f80a7126df3f0c179460031e8fb16ec64cf6",
+   "archivos": [
+    "web/api/_albaran.js",
+    "web/api/_avisos.js",
+    "web/api/_base.js",
+    "web/api/_correo.js",
+    "web/api/pagado.js",
+    "web/api/pagar.js",
+    "web/api/panel.js",
+    "web/cesta.js",
+    "web/panel.html",
+    "web/panel/panel.js",
+    "web/panel/panel.css",
+    "web/gracias.html",
+    "web/vercel.json",
+    "web/package.json",
+    "supabase/pedidos.sql",
+    "herramientas/poner-claves.py",
+    "pruebas/api.test.js",
+    "INSTALAR.md",
+    "docs/cesta-propia.md"
+   ]
+  }
+ ]
+}

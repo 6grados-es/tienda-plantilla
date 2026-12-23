@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Condiciones de compra · Tienda</title>
+<link rel="stylesheet" href="/tienda.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header id="cab"></header>
+<main class="hoja">
+  <h1>Compra, envíos y devoluciones</h1>
+  <p>Vende:</p>
+  <p><span data-t="titular.nombre"></span> · NIF <span data-t="titular.nif"></span><br><span data-t="titular.direccion"></span>, <span data-t="titular.cpCiudad"></span><br><span data-t="contacto.correo"></span> · <span data-t="contacto.telefono"></span></p>
+  <h2>Precios y pago</h2>
+  <p>Los precios llevan el IVA. Se paga con tarjeta en la página segura de Stripe.</p>
+  <h2>Envíos</h2>
+  <p><span data-t="envio.frase"></span> <span data-t="envio.detalle"></span> Llega en <span data-t="envio.plazo"></span>.</p>
+  <h2>Devoluciones</h2>
+  <ol id="dev"></ol>
+  <p class="nota">Texto de ejemplo: revísalo con tu gestor antes de abrir la tienda.</p>
+</main>
+<footer id="pie"></footer>
+<script src="/config.js"></script>
+<script src="/comun.js"></script>
+<script>
+document.getElementById('dev').innerHTML = window.TIENDA.devoluciones.pasos.map(function (p) { return '<li>' + window.Tienda.esc(p) + '</li>'; }).join('');
+</script>
+</body>
+</html>

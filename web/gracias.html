@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gracias · Tienda</title>
+<link rel="stylesheet" href="/tienda.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header id="cab"></header>
+<main class="hoja">
+  <h1>Gracias.</h1>
+  <p>Tu pedido ya está apuntado. Te escribimos cuando salga.</p>
+  <p>Si pasa algo, escríbenos a <span data-t="contacto.correo"></span>.</p>
+  <p><a class="btn" href="/">Volver a la tienda</a></p>
+</main>
+<footer id="pie"></footer>
+<script src="/config.js"></script>
+<script src="/comun.js"></script>
+<script>
+if (/^cs_/.test(new URLSearchParams(location.search).get('pedido') || '')) { try { localStorage.removeItem('cesta-' + window.TIENDA.id); } catch (_) {} }
+</script>
+</body>
+</html>
