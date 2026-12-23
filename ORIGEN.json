@@ -26,7 +26,10 @@
     "herramientas/poner-claves.py",
     "pruebas/api.test.js",
     "INSTALAR.md",
-    "docs/cesta-propia.md"
+    "docs/cesta-propia.md",
+    "pruebas/envios.test.js",
+    "pruebas/devoluciones.test.js",
+    "pruebas/correo.test.js"
    ]
   }
  ]

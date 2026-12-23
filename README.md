@@ -36,9 +36,10 @@ cd web
 npm install
 cd ..
 node pruebas/tienda.test.js
+node pruebas/internet.test.js
 node servidor-local.js
 ```
-La prueba acaba en `TODO BIEN`. Abre <http://localhost:4321>, compra algo (no se cobra) y mira el pedido en
+Las pruebas acaban en `TODO BIEN`. Abre <http://localhost:4321>, compra algo (no se cobra) y mira el pedido en
 <http://localhost:4321/panel>. Los borradores de los correos y el albarán quedan en `datos-locales/correos/`.
 
 Hecho por 6 Grados.

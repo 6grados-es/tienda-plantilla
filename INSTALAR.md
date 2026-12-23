@@ -31,6 +31,9 @@ Los textos de `/aviso-legal`, `/condiciones` y `/privacidad` son de ejemplo: tie
 Desde la carpeta `web/`: `npm i -g vercel`, `vercel login`, `vercel link`, `vercel deploy --prod`.
 Publica siempre desde `web/`: ahí está `.vercelignore`, que impide subir `.env` y pedidos de prueba.
 
+En Windows no mandes valores a `vercel env add` por una tubería de PowerShell (les mete saltos de línea y otra
+codificación): escríbelos cuando los pida, usa la web de Vercel o `herramientas/poner-claves.mjs`, que los manda en UTF-8.
+
 Variables que no son secretas (`vercel env add NOMBRE production`, o en la web de Vercel):
 
 | Variable | Qué es |

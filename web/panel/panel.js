@@ -242,7 +242,7 @@
     const lineas = (p.lineas || []).map((l) => '<div class="lin">' + imagen(l.referencia) + '<span class="txt"><span class="t">' + esc(nombreP(l.referencia)) + '</span>' +
       '<span class="s">' + l.cantidad + ' × ' + eur(l.precio) + (l.gratis ? ' · ' + l.gratis + ' de regalo' : '') + '</span></span><span class="der">' + eur((l.cantidad - l.gratis) * l.precio) + '</span></div>').join('');
     const camino = ['<li class="hecho">Pagado<span>' + esc(fecha(p.creado)) + '</span></li>',
-      p.albaran_enviado ? '<li class="hecho">Albarán enviado<span>' + esc(fecha(p.albaran_enviado)) + '</span></li>' : p.albaran_error ? '<li>Albarán sin enviar<span>falló el correo</span></li>' : '<li>Albarán<span>enviándose</span></li>',
+      p.albaran_enviado ? '<li class="hecho">' + (E.local ? 'Albarán en borrador (no se envía)' : 'Albarán enviado') + '<span>' + esc(fecha(p.albaran_enviado)) + '</span></li>' : p.albaran_error ? '<li>Albarán sin enviar<span>falló el correo</span></li>' : '<li>Albarán<span>enviándose</span></li>',
       p.enviado ? '<li class="hecho">Enviado<span>' + esc(fecha(p.enviado)) + '</span></li>' : '<li>Enviado<span>pendiente</span></li>']
       .concat((p.devoluciones || []).map((x) => '<li class="hecho">Devuelto ' + eur(x.importe) + '<span>' + esc(fecha(x.creado)) + (x.motivo ? ' · ' + esc(x.motivo) : '') + '</span></li>')).join('');
     const tienda = E.modo;
@@ -338,7 +338,7 @@
       try {
         const r = await api('POST', { accion: 'enviado', id: p.id });
         await recarga();
-        aviso(r.aviso === 'enviado' ? 'Enviado. ' + nombrePila(p.nombre) + ' ya tiene el aviso.' : 'Marcado enviado, pero el aviso al cliente no salió.');
+        aviso(E.local ? 'Marcado enviado. El correo queda en borrador, no se envía.' : r.aviso === 'enviado' ? 'Enviado. ' + nombrePila(p.nombre) + ' ya tiene el aviso.' : 'Marcado enviado, pero el aviso al cliente no salió.');
       } catch (e) { aviso(e.codigo === 409 ? 'Ya estaba marcado como enviado.' : 'No se pudo marcar. Inténtalo otra vez.'); if (e.codigo === 409) recarga(); }
     });
   }
@@ -347,7 +347,7 @@
     const p = pedidoActual();
     if (!(await pregunta('¿Reenviar el albarán?', 'Le llega a ' + (p.correo || 'el cliente') + ' otra vez el correo del pedido con el albarán en PDF.', 'Reenviar'))) return;
     await conBoton(b, async () => {
-      try { await api('POST', { accion: 'albaran', id: p.id }); await recarga(); aviso('Albarán reenviado.'); }
+      try { await api('POST', { accion: 'albaran', id: p.id }); await recarga(); aviso(E.local ? 'Borrador del albarán guardado. No se envía.' : 'Albarán reenviado.'); }
       catch (_) { await recarga(); aviso('El correo no salió. Revisa la configuración del correo.'); }
     });
   }
